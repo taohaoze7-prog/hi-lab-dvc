@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head><title>H&amp;I Lab &middot; Proposal &amp; Constitution</title><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/><style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0b0b0d;--gold:#c9a84c;--gold-lt:#e8c96d;--gold-dk:#9b7020;--cyan:#00bcd4;--mist:rgba(255,255,255,0.055);--glow:rgba(201,168,76,0.18)}
+body{min-height:100vh;background:var(--ink);color:rgba(255,255,255,0.85);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* Animated grid background */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(201,168,76,0.028) 59px,rgba(201,168,76,0.028) 60px),
+    repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(201,168,76,0.028) 59px,rgba(201,168,76,0.028) 60px);
+  animation:gridDrift 28s linear infinite}
+@keyframes gridDrift{0%{transform:translate(0,0)}100%{transform:translate(60px,60px)}}
+
+/* Top gold glow */
+body::after{content:'';position:fixed;top:0;left:0;right:0;height:320px;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 100% at 50% -20%,rgba(201,168,76,0.13) 0%,transparent 70%)}
+
+.z1{position:relative;z-index:1}
+
+/* Floating orbs */
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(60px)}
+.orb1{width:300px;height:300px;top:-80px;left:-80px;background:rgba(201,168,76,0.06);animation:orbFloat1 18s ease-in-out infinite}
+.orb2{width:200px;height:200px;bottom:10%;right:-60px;background:rgba(0,188,212,0.05);animation:orbFloat2 22s ease-in-out infinite}
+.orb3{width:160px;height:160px;top:50%;left:50%;background:rgba(201,168,76,0.04);animation:orbFloat3 15s ease-in-out infinite}
+@keyframes orbFloat1{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,40px)}}
+@keyframes orbFloat2{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,-30px)}}
+@keyframes orbFloat3{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-45%,-55%)}}
+
+/* Entry animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.au{opacity:0;animation:fadeUp 0.55s cubic-bezier(0.22,1,0.36,1) forwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+.d4{animation-delay:.32s}.d5{animation-delay:.40s}.d6{animation-delay:.48s}
+.d7{animation-delay:.56s}.d8{animation-delay:.64s}.d9{animation-delay:.72s}
+
+/* Back link */
+.back{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:rgba(201,168,76,.55);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;margin-bottom:36px;transition:color .2s,gap .2s}
+.back:hover{color:var(--gold);gap:10px}
+
+/* Divider ornament */
+.orn{display:flex;align-items:center;gap:12px;width:100%;margin:20px 0}
+.orn-line{flex:1;height:.5px;background:linear-gradient(to right,transparent,rgba(201,168,76,.35),transparent)}
+.orn-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.65}
+
+/* Avatar ring */
+.av-ring{border-radius:50%;box-shadow:0 0 0 1.5px rgba(201,168,76,.5),0 0 28px rgba(201,168,76,.2),0 6px 28px rgba(0,0,0,.6);transition:box-shadow .3s}
+.av-ring:hover{box-shadow:0 0 0 2px rgba(201,168,76,.8),0 0 40px rgba(201,168,76,.35),0 8px 32px rgba(0,0,0,.7)}
+</style><style>
+body{display:flex;align-items:flex-start;justify-content:center;padding:52px 20px 100px}
+.wrap{width:100%;max-width:680px;position:relative;z-index:1}
+.cover{text-align:center;margin-bottom:52px}
+.cover h1{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;color:#fff;line-height:1.1}
+.cover h1 span{color:var(--gold)}
+.cover .sub{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:rgba(255,255,255,.38);margin-top:8px;letter-spacing:.08em}
+.cover .meta{font-size:11.5px;color:rgba(255,255,255,.28);margin-top:14px;line-height:2.1}
+.toc{background:rgba(255,255,255,.03);border:.5px solid rgba(255,255,255,.08);border-radius:14px;padding:22px 26px;margin-bottom:44px}
+.toc h3{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,168,76,.65);margin-bottom:14px}
+.toc a{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;padding:6px 0;border-bottom:.5px solid rgba(255,255,255,.05);transition:color .2s,padding-left .2s}
+.toc a:last-child{border-bottom:none}
+.toc a:hover{color:var(--gold-lt);padding-left:8px}
+.toc a span{font-size:11px;color:rgba(255,255,255,.2)}
+section{margin-bottom:56px}
+h2{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--gold);margin-bottom:16px;padding-bottom:10px;border-bottom:.5px solid rgba(201,168,76,.22)}
+h3{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.78);margin:22px 0 10px;letter-spacing:.025em}
+p{font-size:14px;color:rgba(255,255,255,.52);line-height:1.9;margin-bottom:12px}
+ul,ol{padding-left:18px;margin-bottom:14px}
+li{font-size:13.5px;color:rgba(255,255,255,.52);line-height:1.85;margin-bottom:5px}
+li strong{color:rgba(255,255,255,.75)}
+.hbox{background:rgba(201,168,76,.07);border:.5px solid rgba(201,168,76,.22);border-radius:12px;padding:18px 22px;margin:16px 0}
+.hbox p{color:rgba(255,255,255,.62);margin:0;line-height:1.75}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media(max-width:520px){.pillars{grid-template-columns:1fr}}
+.pc{background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.09);border-radius:12px;padding:16px}
+.pc-ic{font-size:22px;margin-bottom:8px}
+.pc h4{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.82);margin-bottom:5px}
+.pc p{font-size:11.5px;color:rgba(255,255,255,.38);margin:0;line-height:1.55}
+.members{width:100%;border-collapse:collapse;margin:12px 0;border-radius:10px;overflow:hidden}
+.members th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(201,168,76,.65);padding:10px 14px;border-bottom:.5px solid rgba(201,168,76,.2);text-align:left;background:rgba(201,168,76,.05)}
+.members td{font-size:13px;color:rgba(255,255,255,.55);padding:10px 14px;border-bottom:.5px solid rgba(255,255,255,.05)}
+.members tr:last-child td{border-bottom:none}
+.members tr:hover td{color:rgba(255,255,255,.82);background:rgba(255,255,255,.03)}
+.art{background:rgba(255,255,255,.03);border-left:2px solid rgba(201,168,76,.38);border-radius:0 10px 10px 0;padding:14px 18px;margin:10px 0}
+.art h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(201,168,76,.75);margin-bottom:7px}
+.art p{color:rgba(255,255,255,.52);font-size:13px;line-height:1.72;margin:0}
+.foot{text-align:center;margin-top:64px;padding-top:28px;border-top:.5px solid rgba(255,255,255,.07)}
+.foot p{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:rgba(201,168,76,.42);margin-bottom:10px}
+.foot small{font-size:10.5px;color:rgba(255,255,255,.18)}
+.apply-btn{display:inline-block;margin-top:22px;padding:13px 34px;border-radius:12px;background:linear-gradient(120deg,rgba(201,168,76,.18),rgba(201,168,76,.07));border:.5px solid rgba(201,168,76,.42);color:var(--gold-lt);text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:.04em;transition:all .22s}
+.apply-btn:hover{background:linear-gradient(120deg,rgba(201,168,76,.28),rgba(201,168,76,.12));transform:translateY(-2px)}
+</style></head><body><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="wrap">
+  <a href="./hi_lab_links.html" class="back">&#8249; Back to H&amp;I Lab</a>
+  <div class="cover au d1">
+    <div class="av-ring" style="display:inline-block;margin-bottom:18px"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="108" height="108" style="display:block">
+<defs>
+  <radialGradient id="gR" cx="45%" cy="38%" r="55%">
+    <stop offset="0%"  stop-color="#f5e08a"/><stop offset="55%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#8b6014"/>
+  </radialGradient>
+  <clipPath id="hC"><path d="M100,14 A43,43 0 0,1 100,100 A43,43 0 0,0 100,186 A86,86 0 0,0 100,14 Z"/></clipPath>
+  <clipPath id="aC"><path d="M100,14 A86,86 0 0,1 100,186 A43,43 0 0,1 100,100 A43,43 0 0,0 100,14 Z"/></clipPath>
+  <linearGradient id="ms" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"  stop-color="#f5f0e8" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#f5f0e8" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="gw" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <path id="tA" d="M22,100 A78,78 0 0,1 178,100"/>
+</defs>
+<circle cx="100" cy="100" r="99" fill="url(#gR)"/>
+<circle cx="100" cy="100" r="87.5" fill="#0d0d0f"/>
+<g clip-path="url(#hC)">
+  <rect x="0" y="0" width="200" height="200" fill="#f0ebe0"/>
+  <rect x="0" y="0" width="200" height="110" fill="#e8f0f5" opacity="0.5"/>
+  <circle cx="28" cy="38" r="14" fill="#fff" opacity="0.9"/>
+  <circle cx="33" cy="34" r="12" fill="#e8e4d8"/>
+  <path d="M0,108 Q18,75 35,83 Q48,60 60,68 Q72,48 82,56 Q90,42 98,48 L100,55 L100,112 Z" fill="#c0bdb5" opacity="0.45"/>
+  <path d="M0,122 Q20,88 38,97 Q52,68 66,78 Q76,54 88,64 Q95,50 100,56 L100,125 Z" fill="#9a9690" opacity="0.65"/>
+  <path d="M0,148 Q16,112 32,122 Q46,92 62,104 Q74,78 86,90 Q94,76 100,80 L100,150 Z" fill="#5a5550"/>
+  <rect x="0" y="148" width="200" height="52" fill="#3e3832" opacity="0.55"/>
+  <g fill="#252220">
+    <polygon points="18,148 23,126 28,148"/><polygon points="17,138 23,114 29,138"/>
+    <polygon points="38,148 44,122 50,148"/><polygon points="37,137 44,110 51,137"/>
+    <polygon points="62,148 68,128 74,148"/><polygon points="61,138 68,116 75,138"/>
+    <polygon points="82,148 86,132 90,148"/><polygon points="82,140 86,122 90,140"/>
+  </g>
+  <rect x="0" y="55" width="200" height="55" fill="url(#ms)" opacity="0.6"/>
+</g>
+<circle cx="100" cy="57"  r="9"   fill="#0a1628"/>
+<circle cx="100" cy="57"  r="4.5" fill="#1a3050"/>
+<g clip-path="url(#aC)" filter="url(#gw)">
+  <rect x="0" y="0" width="200" height="200" fill="#080e1c"/>
+  <g stroke="#1565c0" stroke-width="1.2" opacity="0.55" fill="none">
+    <line x1="100" y1="42"  x2="178" y2="42"/><line x1="108" y1="62"  x2="180" y2="62"/>
+    <line x1="100" y1="85"  x2="115" y2="85"/><line x1="100" y1="112" x2="115" y2="112"/>
+    <line x1="108" y1="138" x2="178" y2="138"/><line x1="100" y1="158" x2="172" y2="158"/>
+    <line x1="128" y1="20"  x2="128" y2="85"/> <line x1="152" y1="42"  x2="152" y2="112"/>
+    <line x1="172" y1="62"  x2="172" y2="138"/><line x1="120" y1="112" x2="120" y2="180"/>
+    <line x1="142" y1="138" x2="142" y2="182"/><line x1="162" y1="158" x2="162" y2="186"/>
+  </g>
+  <g stroke="#00bcd4" stroke-width="1.5" opacity="0.8" fill="none">
+    <line x1="100" y1="98" x2="115" y2="98"/>
+    <line x1="155" y1="85" x2="155" y2="112"/>
+    <line x1="128" y1="85" x2="155" y2="85"/>
+    <line x1="128" y1="112" x2="155" y2="112"/>
+  </g>
+  <g fill="#00e5ff" opacity="0.9">
+    <circle cx="128" cy="85"  r="3"/><circle cx="155" cy="85"  r="3"/>
+    <circle cx="155" cy="112" r="3"/><circle cx="128" cy="112" r="3"/>
+  </g>
+  <g fill="#1e88e5" opacity="0.7">
+    <circle cx="128" cy="42"  r="2.5"/><circle cx="152" cy="62"  r="2.5"/>
+    <circle cx="172" cy="138" r="2.5"/><circle cx="142" cy="158" r="2.5"/>
+  </g>
+  <rect x="115" y="83" width="43" height="34" rx="4" fill="none" stroke="#00bcd4" stroke-width="1.5" opacity="0.9"/>
+  <rect x="119" y="87" width="35" height="26" rx="2" fill="#0d2040"/>
+  <rect x="122" y="90" width="29" height="20" rx="2" fill="#1a3a6a" opacity="0.8"/>
+  <rect x="126" y="93" width="21" height="14" rx="2" fill="#1565c0" opacity="0.6"/>
+  <circle cx="136" cy="100" r="3.5" fill="#4fc3f7" opacity="0.8"/>
+  <circle cx="136" cy="100" r="1.5" fill="#e1f5fe"/>
+  <g stroke="#00bcd4" stroke-width="1" opacity="0.75">
+    <line x1="122" y1="83" x2="122" y2="79"/><line x1="128" y1="83" x2="128" y2="79"/>
+    <line x1="134" y1="83" x2="134" y2="79"/><line x1="140" y1="83" x2="140" y2="79"/>
+    <line x1="146" y1="83" x2="146" y2="79"/>
+    <line x1="122" y1="117" x2="122" y2="121"/><line x1="128" y1="117" x2="128" y2="121"/>
+    <line x1="134" y1="117" x2="134" y2="121"/><line x1="140" y1="117" x2="140" y2="121"/>
+    <line x1="146" y1="117" x2="146" y2="121"/>
+  </g>
+</g>
+<circle cx="100" cy="143" r="9"   fill="#f0ebe0"/>
+<circle cx="100" cy="143" r="4.5" fill="#c8c0a8"/>
+<path d="M100,14 A43,43 0 0,1 100,100 A43,43 0 0,0 100,186 A86,86 0 0,0 100,14 Z" fill="none" stroke="rgba(201,168,76,0.22)" stroke-width="0.5"/>
+<path d="M100,14 A86,86 0 0,1 100,186 A43,43 0 0,1 100,100 A43,43 0 0,0 100,14 Z" fill="none" stroke="rgba(201,168,76,0.22)" stroke-width="0.5"/>
+<circle cx="100" cy="100" r="86.5" fill="none" stroke="rgba(201,168,76,0.6)"  stroke-width="0.8"/>
+<circle cx="100" cy="100" r="97"   fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="0.5"/>
+<circle cx="100" cy="4"   r="2.8" fill="#c9a84c"/>
+<circle cx="196" cy="100" r="2.8" fill="#c9a84c"/>
+<circle cx="100" cy="196" r="2.8" fill="#c9a84c"/>
+<circle cx="4"   cy="100" r="2.8" fill="#c9a84c"/>
+<circle cx="163" cy="37"  r="1.6" fill="#c9a84c" opacity="0.5"/>
+<circle cx="163" cy="163" r="1.6" fill="#c9a84c" opacity="0.5"/>
+<circle cx="37"  cy="163" r="1.6" fill="#c9a84c" opacity="0.5"/>
+<circle cx="37"  cy="37"  r="1.6" fill="#c9a84c" opacity="0.5"/>
+<text font-family="Georgia,serif" font-size="9.2" fill="#c9a84c" font-weight="600" letter-spacing="1.8">
+  <textPath href="#tA" startOffset="5%">Heritage &amp; Intelligence Laboratory</textPath>
+</text>
+</svg></div>
+    <h1><span>H&amp;I Lab</span></h1>
+    <div class="sub">Heritage &amp; Intelligence Laboratory<br/>Club Founding Proposal &amp; Constitution</div>
+    <div class="meta">Founder: Henry Tao &nbsp;&middot;&nbsp; Diablo Valley College &nbsp;&middot;&nbsp; Spring 2026<br/>
+      v1.0 &nbsp;&middot;&nbsp; BWL-106 &nbsp;&middot;&nbsp; Every Tuesday 5:00&ndash;6:00 pm<br/>
+      hilabdvc@gmail.com &nbsp;&middot;&nbsp; @hi_lab_dvc</div>
+  </div>
+
+  <div class="toc au d2">
+    <h3>Contents</h3>
+    <a href="#exec">I. Executive Summary<span>&#8250;</span></a>
+    <a href="#overview">II. Club Overview &amp; Identity<span>&#8250;</span></a>
+    <a href="#pillars">III. Three Pillars<span>&#8250;</span></a>
+    <a href="#audience">IV. Target Audience &amp; Recruitment<span>&#8250;</span></a>
+    <a href="#activities">V. Core Activities<span>&#8250;</span></a>
+    <a href="#org">VI. Organizational Structure<span>&#8250;</span></a>
+    <a href="#roadmap">VII. Development Roadmap<span>&#8250;</span></a>
+    <a href="#budget">VIII. Budget &amp; Resources<span>&#8250;</span></a>
+    <a href="#constitution">IX. Club Constitution<span>&#8250;</span></a>
+  </div>
+
+  <section id="exec" class="au d3">
+    <h2>I. Executive Summary</h2>
+    <div class="hbox"><p><strong style="color:var(--gold-lt)">Vision:</strong>
+    In the age of AI, traditional culture should not merely be &ldquo;archived&rdquo; &mdash;
+    it should be a living entity that breathes, evolves, and generates value.</p></div>
+    <p>H&amp;I Lab (Heritage &amp; Intelligence Laboratory) bridges the growing divide between
+    young people and traditional cultural heritage, using AI as the connective tissue. We are
+    neither a cultural interest club nor a pure tech lab &mdash; we sit at the exact intersection.</p>
+    <h3>Expected Outcomes</h3>
+    <ul>
+      <li><strong>Short-term:</strong> Campus cultural carnival &middot; first cultural merchandise revenue &middot; Culture + AI courses launched</li>
+      <li><strong>Mid-term:</strong> White Paper &middot; Culture AI Bot live &middot; $3,000+ market revenue &middot; museum partnership</li>
+      <li><strong>Long-term:</strong> Replicable AI+Culture business model &middot; DVC Innovation Model Club &middot; model expands to other campuses</li>
+    </ul>
+  </section>
+  <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+
+  <section id="overview">
+    <h2>II. Club Overview &amp; Identity</h2>
+    <ul>
+      <li><strong>Full Name:</strong> Heritage &amp; Intelligence Laboratory (H&amp;I Lab)</li>
+      <li><strong>Slogan:</strong> &ldquo;Heritage Meets Intelligence, Tradition Meets Tomorrow&rdquo;</li>
+      <li><strong>Meeting:</strong> Every Tuesday 5:00&ndash;6:00 pm &middot; BWL-106 &middot; DVC</li>
+      <li><strong>Contact:</strong> hilabdvc@gmail.com &middot; @hi_lab_dvc</li>
+    </ul>
+    <h3>Core Values</h3>
+    <ul>
+      <li><strong>Reverence for Tradition</strong> &mdash; approach ancestral wisdom with humility</li>
+      <li><strong>Courage to Innovate</strong> &mdash; use cutting-edge AI to revive cultural heritage</li>
+      <li><strong>Social Responsibility</strong> &mdash; make cultural preservation sustainable</li>
+      <li><strong>Commercial Awareness</strong> &mdash; cultivate cross-disciplinary entrepreneurs with conscience</li>
+    </ul>
+  </section>
+  <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+
+  <section id="pillars">
+    <h2>III. Three Pillars</h2>
+    <div class="pillars">
+      <div class="pc"><div class="pc-ic">&#127811;</div><h4>Heritage Guardian</h4><p>Digital recording &amp; protection of endangered cultural symbols, oral histories, ancient texts &amp; art.</p></div>
+      <div class="pc"><div class="pc-ic">&#129302;</div><h4>AI Playground</h4><p>LLM fine-tuning, RAG knowledge bases, AIGC image &amp; music generation applied to real cultural datasets.</p></div>
+      <div class="pc"><div class="pc-ic">&#128188;</div><h4>Business Incubator</h4><p>Campus cultural markets, AI merchandise, data-driven revenue &mdash; sustainable monetization experiments.</p></div>
+    </div>
+    <p>H&amp;I Lab uniquely combines <strong style="color:rgba(255,255,255,.75)">Cultural Depth</strong> &times; <strong style="color:rgba(255,255,255,.75)">Technical Rigor</strong> &times; <strong style="color:rgba(255,255,255,.75)">Commercial Lens</strong> &mdash; a triad rarely found in a single student organization.</p>
+  </section>
+  <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+
+  <section id="audience">
+    <h2>IV. Target Audience &amp; Recruitment</h2>
+    <h3>Three Member Personas</h3>
+    <ul>
+      <li><strong>Heritage Keeper</strong> &mdash; loves calligraphy, poetry, history; seeks new transmission methods via technology</li>
+      <li><strong>Tech Enthusiast</strong> &mdash; CS/DS student wanting real, meaningful AI project experience beyond coursework</li>
+      <li><strong>Creative Leader</strong> &mdash; aspiring entrepreneur seeking a cross-disciplinary platform with real leadership roles</li>
+    </ul>
+    <h3>Recruitment Strategy</h3>
+    <ul>
+      <li><strong>Phase 1 (Complete):</strong> Seed members via personal invitations &amp; professor referrals</li>
+      <li><strong>Phase 2 (Active):</strong> Open recruitment &mdash; campus poster, club fair, live AI demo event</li>
+    </ul>
+    <p>&#8594; <a href="./hi_lab_links.html" style="color:var(--gold);text-decoration:none">Join via DVCSync</a> &nbsp;&middot;&nbsp; <a href="./hi_lab_apply.html" style="color:var(--gold);text-decoration:none">Apply for a role</a></p>
+  </section>
+  <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+
+  <section id="activities">
+    <h2>V. Core Activity Framework</h2>
+    <h3>&#127811; Festive Labs &mdash; Immersive Cultural Co-Creation</h3>
+    <ul>
+      <li><strong>Spring Festival:</strong> AI-generated personalized Spring Couplets + live calligraphy writing on campus</li>
+      <li><strong>Dragon Boat Festival:</strong> North vs. South data debate &mdash; AI sentiment analysis published as report</li>
+      <li><strong>Mid-Autumn:</strong> Midjourney &ldquo;Cyber Moon Night&rdquo; AIGC design + physical gala recreation</li>
+    </ul>
+    <h3>&#128218; Culture Courses (Monthly)</h3>
+    <ul>
+      <li>Topics: Song Dynasty Aesthetics &middot; Guqin Classical Music &middot; Calligraphy &amp; Ink Art &middot; Ancient Commerce</li>
+      <li>Format: 20&ndash;30 min lecture &rarr; 20&ndash;30 min hands-on &rarr; 10 min Q&amp;A. All materials open-sourced in club community.</li>
+    </ul>
+    <h3>&#129302; AI Courses (Monthly)</h3>
+    <ul>
+      <li>Topics: LoRA Fine-tuning &middot; RAG Knowledge Bases &middot; AIGC Music (Suno/MusicGen) &middot; Python Data Analytics</li>
+    </ul>
+    <h3>&#128506;&#65039; Digital Revival Research Projects (Ongoing)</h3>
+    <ul>
+      <li><strong>Historical Figure AI:</strong> &ldquo;Converse with Li Bai / Confucius&rdquo; &mdash; RAG + LangChain + Vector DB</li>
+      <li><strong>Ruin Reconstruction:</strong> AI restoration of ancient texts, damaged paintings &amp; lost musical compositions</li>
+    </ul>
+    <h3>&#128717;&#65039; H&amp;I Creative Market (2&ndash;3&times; per semester)</h3>
+    <ul>
+      <li>Products: traditional food, AI-designed merchandise, live calligraphy, AIGC cultural experiences</li>
+      <li>Revenue distribution: 50% club ops &middot; 30% project members &middot; 20% public welfare fund</li>
+      <li>AI analytics layer: transaction data collection, demand forecasting, dynamic pricing experiments</li>
+    </ul>
+  </section>
+  <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+
+  <section id="org">
+    <h2>VI. Organizational Structure</h2>
+    <h3>Founding Team</h3>
+    <table class="members">
+      <thead><tr><th>Official Title</th><th>Code Name</th><th>Lab Role</th><th>Name</th></tr></thead>
+      <tbody>
+        <tr><td>President</td><td>The Architect</td><td>&#129302; AI Projects Director</td><td>Henry Tao</td></tr>
+        <tr><td>Vice President</td><td>The Guardian</td><td>&#127914; Events Director</td><td>Emma Chen</td></tr>
+        <tr><td>ICC Representative</td><td>The Envoy</td><td>&#128247; Social Media Officer</td><td>Nemo Huang</td></tr>
+        <tr><td>Treasurer</td><td>The Vault</td><td>&#128188; Business Operations</td><td>Junang Zhao</td></tr>
+        <tr><td>Secretary</td><td>The Chronicler</td><td>&#127982; Culture Research Officer</td><td>William Qiu</td></tr>
+        <tr><td>Advisor</td><td>The Counsel</td><td>&#128301; Brand Strategy Advisor</td><td>Livia Yang</td></tr>
+      </tbody>
+    </table>
+    <h3>Rotating Project Manager System</h3>
+    <p>All flagship Digital Revival projects use a rotating PM model. Any active member can lead a project,
+    coordinating between AI Director (tech) and Culture Research Officer (content). PM tenure matches the
+    project lifecycle, ensuring every member gains real leadership experience without structural bottlenecks.</p>
+    <h3>Future Positions (as club scales)</h3>
+    <ul>
+      <li>VP Culture &middot; VP Tech &middot; VP Business &middot; CSR Officer</li>
+      <li>Culture Course Instructors &middot; AI Course Instructors &middot; Content Creators &middot; Market Coordinators</li>
+    </ul>
+  </section>
+  <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+
+  <section id="roadmap">
+    <h2>VII. Development Roadmap</h2>
+    <h3>Short-term &middot; Semesters 1&ndash;2</h3>
+    <ul>
+      <li>&#10003; Core team formed &middot; Club officially registered with ICC</li>
+      <li>&#10003; Inaugural campus cultural carnival (AI Meets Dragon Boat)</li>
+      <li>&#10003; First Culture Course + AI Course (2 sessions each)</li>
+      <li>&#10003; Social media + email presence launched</li>
+      <li>&#10003; First Creative Market &middot; First revenue generated</li>
+    </ul>
+    <h3>Mid-term &middot; Semester 3</h3>
+    <ul>
+      <li>&#10003; 50&ndash;80 active members &middot; $3,000+ cumulative market revenue</li>
+      <li>&#10003; Traditional Culture Digitization White Paper published</li>
+      <li>&#10003; First Culture AI Bot live (&ldquo;Converse with Li Bai&rdquo;)</li>
+      <li>&#10003; Partnership with &ge; 1 museum or cultural institution</li>
+    </ul>
+    <h3>Long-term &middot; Legacy</h3>
+    <ul>
+      <li>&#10003; Replicable AI + Culture business model established</li>
+      <li>&#10003; Alumni network + inheritance mechanism built</li>
+      <li>&#10003; &ge; 1 independent cultural startup incubated from club</li>
+      <li>&#10003; DVC official Innovation Model Club designation</li>
+      <li>&#10003; Model expands to other college campuses</li>
+    </ul>
+  </section>
+  <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+
+  <section id="budget">
+    <h2>VIII. Budget &amp; Resources</h2>
+    <h3>Semester 1 Estimated Budget</h3>
+    <ul>
+      <li>AI API Credits (OpenAI, Anthropic, Google) &mdash; $200&ndash;500</li>
+      <li>Marketing Materials (posters, video production) &mdash; $100&ndash;200</li>
+      <li>First Creative Market Inventory &mdash; $300&ndash;500</li>
+      <li>Miscellaneous (venue, equipment) &mdash; $100&ndash;200</li>
+      <li><strong>Total Estimated: $700&ndash;$1,400</strong></li>
+    </ul>
+    <h3>Funding Sources</h3>
+    <ul>
+      <li>DVC / ICC club fund application (primary)</li>
+      <li>Founding member crowdfunding (contingency)</li>
+      <li>Creative Market self-sustaining revenue (from Semester 1 onward)</li>
+      <li>Corporate sponsorship &amp; cultural foundation grants (mid-long term)</li>
+    </ul>
+  </section>
+  <div class="orn"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+
+  <section id="constitution">
+    <h2>IX. Club Constitution</h2>
+    <p style="font-size:12.5px;color:rgba(255,255,255,.28);font-style:italic;margin-bottom:18px">Adopted Spring 2026 &middot; Diablo Valley College &middot; H&amp;I Lab</p>
+    <div class="art"><h4>Article I &mdash; Name &amp; Purpose</h4>
+      <p>This organization shall be known as the Heritage &amp; Intelligence Laboratory (H&amp;I Lab). Its purpose is to explore the intersection of traditional cultural heritage and artificial intelligence through education, research, and community-building at Diablo Valley College.</p></div>
+    <div class="art"><h4>Article II &mdash; Membership</h4>
+      <p>Membership is open to all enrolled DVC students regardless of major, year, or background. Active members must attend &ge; 50% of general meetings per semester. There are no membership fees for general members.</p></div>
+    <div class="art"><h4>Article III &mdash; Officers &amp; Elections</h4>
+      <p>Required positions: President, Vice President, ICC Representative, Treasurer, Secretary, and Advisor. Officers serve one academic year. Elections are held in the final four weeks of Spring semester by simple majority vote of active members. The Advisor is appointed by the President.</p></div>
+    <div class="art"><h4>Article IV &mdash; Meetings</h4>
+      <p>General Meetings are held weekly (Tuesday 5:00&ndash;6:00 pm, BWL-106) during the academic semester. A quorum of 50% of active members is required for any binding vote at general meetings.</p></div>
+    <div class="art"><h4>Article V &mdash; Finance</h4>
+      <p>All funds are managed by the Treasurer under the President&rsquo;s oversight. Creative Market revenue is distributed: 50% to club operations, 30% to participating project members, 20% to a public welfare fund for cultural preservation. Financial reports are published at semester end.</p></div>
+    <div class="art"><h4>Article VI &mdash; Project Manager System</h4>
+      <p>Major club projects appoint a rotating Project Manager (PM) nominated by the officer team. Any active member is eligible. PM authority is limited to the scope and duration of their assigned project.</p></div>
+    <div class="art"><h4>Article VII &mdash; Amendments</h4>
+      <p>This constitution may be amended by a two-thirds (2/3) vote of active members at a general meeting, provided the proposed amendment has been circulated at least one week in advance.</p></div>
+    <div class="art"><h4>Article VIII &mdash; Dissolution</h4>
+      <p>In the event of dissolution, all remaining assets shall be donated to a cultural preservation organization or DVC student programs, determined by majority vote of active members.</p></div>
+  </section>
+
+  <div class="foot">
+    <p>&ldquo;Heritage Meets Intelligence, Tradition Meets Tomorrow&rdquo;</p>
+    <small>H&amp;I Lab &middot; Diablo Valley College &middot; Proposal v1.0 &middot; Spring 2026</small><br/>
+    <a href="./hi_lab_apply.html" class="apply-btn">Apply for a Role &#8594;</a>
+  </div>
+</div></body></html>

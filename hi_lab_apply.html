@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="en"><head><title>H&amp;I Lab &middot; Apply for a Role</title><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/><style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0b0b0d;--gold:#c9a84c;--gold-lt:#e8c96d;--gold-dk:#9b7020;--cyan:#00bcd4;--mist:rgba(255,255,255,0.055);--glow:rgba(201,168,76,0.18)}
+body{min-height:100vh;background:var(--ink);color:rgba(255,255,255,0.85);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* Animated grid background */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(201,168,76,0.028) 59px,rgba(201,168,76,0.028) 60px),
+    repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(201,168,76,0.028) 59px,rgba(201,168,76,0.028) 60px);
+  animation:gridDrift 28s linear infinite}
+@keyframes gridDrift{0%{transform:translate(0,0)}100%{transform:translate(60px,60px)}}
+
+/* Top gold glow */
+body::after{content:'';position:fixed;top:0;left:0;right:0;height:320px;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 100% at 50% -20%,rgba(201,168,76,0.13) 0%,transparent 70%)}
+
+.z1{position:relative;z-index:1}
+
+/* Floating orbs */
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(60px)}
+.orb1{width:300px;height:300px;top:-80px;left:-80px;background:rgba(201,168,76,0.06);animation:orbFloat1 18s ease-in-out infinite}
+.orb2{width:200px;height:200px;bottom:10%;right:-60px;background:rgba(0,188,212,0.05);animation:orbFloat2 22s ease-in-out infinite}
+.orb3{width:160px;height:160px;top:50%;left:50%;background:rgba(201,168,76,0.04);animation:orbFloat3 15s ease-in-out infinite}
+@keyframes orbFloat1{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,40px)}}
+@keyframes orbFloat2{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,-30px)}}
+@keyframes orbFloat3{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-45%,-55%)}}
+
+/* Entry animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.au{opacity:0;animation:fadeUp 0.55s cubic-bezier(0.22,1,0.36,1) forwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+.d4{animation-delay:.32s}.d5{animation-delay:.40s}.d6{animation-delay:.48s}
+.d7{animation-delay:.56s}.d8{animation-delay:.64s}.d9{animation-delay:.72s}
+
+/* Back link */
+.back{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:rgba(201,168,76,.55);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;margin-bottom:36px;transition:color .2s,gap .2s}
+.back:hover{color:var(--gold);gap:10px}
+
+/* Divider ornament */
+.orn{display:flex;align-items:center;gap:12px;width:100%;margin:20px 0}
+.orn-line{flex:1;height:.5px;background:linear-gradient(to right,transparent,rgba(201,168,76,.35),transparent)}
+.orn-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.65}
+
+/* Avatar ring */
+.av-ring{border-radius:50%;box-shadow:0 0 0 1.5px rgba(201,168,76,.5),0 0 28px rgba(201,168,76,.2),0 6px 28px rgba(0,0,0,.6);transition:box-shadow .3s}
+.av-ring:hover{box-shadow:0 0 0 2px rgba(201,168,76,.8),0 0 40px rgba(201,168,76,.35),0 8px 32px rgba(0,0,0,.7)}
+</style><style>
+body{display:flex;align-items:flex-start;justify-content:center;padding:52px 20px 90px}
+.wrap{width:100%;max-width:600px;position:relative;z-index:1}
+.hdr{text-align:center;margin-bottom:32px}
+.hdr h1{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:#fff}
+.hdr h1 span{color:var(--gold)}
+.hdr p{font-size:13px;color:rgba(255,255,255,.38);margin-top:8px;line-height:1.75}
+
+/* Role cards preview */
+.role-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 24px}
+@media(max-width:480px){.role-grid{grid-template-columns:1fr}}
+.rc{background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.09);border-radius:11px;padding:14px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.rc:hover{border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.06);transform:translateY(-1px)}
+.rc-ic{font-size:20px;margin-bottom:6px}
+.rc-t{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.8)}
+.rc-d{font-size:11px;color:rgba(255,255,255,.35);margin-top:3px;line-height:1.5}
+
+/* Form */
+form{display:flex;flex-direction:column;gap:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:500px){.row{grid-template-columns:1fr}}
+.field label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:7px}
+.field label em{color:var(--gold);font-style:normal;margin-left:2px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.05);border:.5px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 15px;font-size:13.5px;font-family:'Inter',sans-serif;color:rgba(255,255,255,.85);outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.18)}
+input:focus,select:focus,textarea:focus{border-color:rgba(201,168,76,.55);background:rgba(201,168,76,.05);box-shadow:0 0 0 3px rgba(201,168,76,.08)}
+select option{background:#14141a;color:#fff}
+textarea{resize:vertical;min-height:100px;line-height:1.65}
+
+/* Role description card */
+#roleDesc{display:none;background:rgba(201,168,76,.07);border:.5px solid rgba(201,168,76,.25);border-radius:12px;padding:16px 18px;margin-top:8px}
+#roleDesc h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:6px}
+#roleDesc p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.7;margin:0}
+
+/* Availability toggle */
+.avail-opts{display:flex;gap:10px;flex-wrap:wrap}
+.avail-opt{flex:1;min-width:90px;padding:10px;border-radius:9px;border:.5px solid rgba(255,255,255,.1);text-align:center;font-size:12.5px;color:rgba(255,255,255,.5);cursor:pointer;transition:all .2s;user-select:none}
+.avail-opt input{display:none}
+.avail-opt:hover,.avail-opt.sel{border-color:rgba(201,168,76,.5);background:rgba(201,168,76,.08);color:var(--gold-lt)}
+
+/* Submit */
+.submit-btn{margin-top:6px;padding:15px;border-radius:12px;background:linear-gradient(120deg,rgba(201,168,76,.22),rgba(201,168,76,.1));border:.5px solid rgba(201,168,76,.48);color:var(--gold-lt);font-size:14.5px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;letter-spacing:.04em;transition:all .22s}
+.submit-btn:hover{background:linear-gradient(120deg,rgba(201,168,76,.32),rgba(201,168,76,.16));transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.2)}
+.submit-btn:active{transform:translateY(0)}
+.note{font-size:10.5px;color:rgba(255,255,255,.25);line-height:1.65}
+
+/* Success */
+#success{display:none;text-align:center;padding:60px 20px}
+#success .si{font-size:60px;margin-bottom:18px}
+#success h2{font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;font-weight:700;margin-bottom:12px}
+#success p{font-size:13px;color:rgba(255,255,255,.42);line-height:1.8;max-width:400px;margin:0 auto 28px}
+.back-btn{display:inline-block;padding:11px 26px;border-radius:10px;border:.5px solid rgba(201,168,76,.4);color:var(--gold);text-decoration:none;font-size:13px;transition:background .2s}
+.back-btn:hover{background:rgba(201,168,76,.1)}
+</style></head><body><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="wrap">
+  <a href="./hi_lab_links.html" class="back z1">&#8249; Back to H&amp;I Lab</a>
+
+  <div style="text-align:center;margin-bottom:20px" class="z1">
+    <div class="av-ring au d1" style="display:inline-block"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="108" height="108" style="display:block">
+<defs>
+  <radialGradient id="gR" cx="45%" cy="38%" r="55%">
+    <stop offset="0%"  stop-color="#f5e08a"/><stop offset="55%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#8b6014"/>
+  </radialGradient>
+  <clipPath id="hC"><path d="M100,14 A43,43 0 0,1 100,100 A43,43 0 0,0 100,186 A86,86 0 0,0 100,14 Z"/></clipPath>
+  <clipPath id="aC"><path d="M100,14 A86,86 0 0,1 100,186 A43,43 0 0,1 100,100 A43,43 0 0,0 100,14 Z"/></clipPath>
+  <linearGradient id="ms" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"  stop-color="#f5f0e8" stop-opacity="0.85"/>
+    <stop offset="100%" stop-color="#f5f0e8" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="gw" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <path id="tA" d="M22,100 A78,78 0 0,1 178,100"/>
+</defs>
+<circle cx="100" cy="100" r="99" fill="url(#gR)"/>
+<circle cx="100" cy="100" r="87.5" fill="#0d0d0f"/>
+<g clip-path="url(#hC)">
+  <rect x="0" y="0" width="200" height="200" fill="#f0ebe0"/>
+  <rect x="0" y="0" width="200" height="110" fill="#e8f0f5" opacity="0.5"/>
+  <circle cx="28" cy="38" r="14" fill="#fff" opacity="0.9"/>
+  <circle cx="33" cy="34" r="12" fill="#e8e4d8"/>
+  <path d="M0,108 Q18,75 35,83 Q48,60 60,68 Q72,48 82,56 Q90,42 98,48 L100,55 L100,112 Z" fill="#c0bdb5" opacity="0.45"/>
+  <path d="M0,122 Q20,88 38,97 Q52,68 66,78 Q76,54 88,64 Q95,50 100,56 L100,125 Z" fill="#9a9690" opacity="0.65"/>
+  <path d="M0,148 Q16,112 32,122 Q46,92 62,104 Q74,78 86,90 Q94,76 100,80 L100,150 Z" fill="#5a5550"/>
+  <rect x="0" y="148" width="200" height="52" fill="#3e3832" opacity="0.55"/>
+  <g fill="#252220">
+    <polygon points="18,148 23,126 28,148"/><polygon points="17,138 23,114 29,138"/>
+    <polygon points="38,148 44,122 50,148"/><polygon points="37,137 44,110 51,137"/>
+    <polygon points="62,148 68,128 74,148"/><polygon points="61,138 68,116 75,138"/>
+    <polygon points="82,148 86,132 90,148"/><polygon points="82,140 86,122 90,140"/>
+  </g>
+  <rect x="0" y="55" width="200" height="55" fill="url(#ms)" opacity="0.6"/>
+</g>
+<circle cx="100" cy="57"  r="9"   fill="#0a1628"/>
+<circle cx="100" cy="57"  r="4.5" fill="#1a3050"/>
+<g clip-path="url(#aC)" filter="url(#gw)">
+  <rect x="0" y="0" width="200" height="200" fill="#080e1c"/>
+  <g stroke="#1565c0" stroke-width="1.2" opacity="0.55" fill="none">
+    <line x1="100" y1="42"  x2="178" y2="42"/><line x1="108" y1="62"  x2="180" y2="62"/>
+    <line x1="100" y1="85"  x2="115" y2="85"/><line x1="100" y1="112" x2="115" y2="112"/>
+    <line x1="108" y1="138" x2="178" y2="138"/><line x1="100" y1="158" x2="172" y2="158"/>
+    <line x1="128" y1="20"  x2="128" y2="85"/> <line x1="152" y1="42"  x2="152" y2="112"/>
+    <line x1="172" y1="62"  x2="172" y2="138"/><line x1="120" y1="112" x2="120" y2="180"/>
+    <line x1="142" y1="138" x2="142" y2="182"/><line x1="162" y1="158" x2="162" y2="186"/>
+  </g>
+  <g stroke="#00bcd4" stroke-width="1.5" opacity="0.8" fill="none">
+    <line x1="100" y1="98" x2="115" y2="98"/>
+    <line x1="155" y1="85" x2="155" y2="112"/>
+    <line x1="128" y1="85" x2="155" y2="85"/>
+    <line x1="128" y1="112" x2="155" y2="112"/>
+  </g>
+  <g fill="#00e5ff" opacity="0.9">
+    <circle cx="128" cy="85"  r="3"/><circle cx="155" cy="85"  r="3"/>
+    <circle cx="155" cy="112" r="3"/><circle cx="128" cy="112" r="3"/>
+  </g>
+  <g fill="#1e88e5" opacity="0.7">
+    <circle cx="128" cy="42"  r="2.5"/><circle cx="152" cy="62"  r="2.5"/>
+    <circle cx="172" cy="138" r="2.5"/><circle cx="142" cy="158" r="2.5"/>
+  </g>
+  <rect x="115" y="83" width="43" height="34" rx="4" fill="none" stroke="#00bcd4" stroke-width="1.5" opacity="0.9"/>
+  <rect x="119" y="87" width="35" height="26" rx="2" fill="#0d2040"/>
+  <rect x="122" y="90" width="29" height="20" rx="2" fill="#1a3a6a" opacity="0.8"/>
+  <rect x="126" y="93" width="21" height="14" rx="2" fill="#1565c0" opacity="0.6"/>
+  <circle cx="136" cy="100" r="3.5" fill="#4fc3f7" opacity="0.8"/>
+  <circle cx="136" cy="100" r="1.5" fill="#e1f5fe"/>
+  <g stroke="#00bcd4" stroke-width="1" opacity="0.75">
+    <line x1="122" y1="83" x2="122" y2="79"/><line x1="128" y1="83" x2="128" y2="79"/>
+    <line x1="134" y1="83" x2="134" y2="79"/><line x1="140" y1="83" x2="140" y2="79"/>
+    <line x1="146" y1="83" x2="146" y2="79"/>
+    <line x1="122" y1="117" x2="122" y2="121"/><line x1="128" y1="117" x2="128" y2="121"/>
+    <line x1="134" y1="117" x2="134" y2="121"/><line x1="140" y1="117" x2="140" y2="121"/>
+    <line x1="146" y1="117" x2="146" y2="121"/>
+  </g>
+</g>
+<circle cx="100" cy="143" r="9"   fill="#f0ebe0"/>
+<circle cx="100" cy="143" r="4.5" fill="#c8c0a8"/>
+<path d="M100,14 A43,43 0 0,1 100,100 A43,43 0 0,0 100,186 A86,86 0 0,0 100,14 Z" fill="none" stroke="rgba(201,168,76,0.22)" stroke-width="0.5"/>
+<path d="M100,14 A86,86 0 0,1 100,186 A43,43 0 0,1 100,100 A43,43 0 0,0 100,14 Z" fill="none" stroke="rgba(201,168,76,0.22)" stroke-width="0.5"/>
+<circle cx="100" cy="100" r="86.5" fill="none" stroke="rgba(201,168,76,0.6)"  stroke-width="0.8"/>
+<circle cx="100" cy="100" r="97"   fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="0.5"/>
+<circle cx="100" cy="4"   r="2.8" fill="#c9a84c"/>
+<circle cx="196" cy="100" r="2.8" fill="#c9a84c"/>
+<circle cx="100" cy="196" r="2.8" fill="#c9a84c"/>
+<circle cx="4"   cy="100" r="2.8" fill="#c9a84c"/>
+<circle cx="163" cy="37"  r="1.6" fill="#c9a84c" opacity="0.5"/>
+<circle cx="163" cy="163" r="1.6" fill="#c9a84c" opacity="0.5"/>
+<circle cx="37"  cy="163" r="1.6" fill="#c9a84c" opacity="0.5"/>
+<circle cx="37"  cy="37"  r="1.6" fill="#c9a84c" opacity="0.5"/>
+<text font-family="Georgia,serif" font-size="9.2" fill="#c9a84c" font-weight="600" letter-spacing="1.8">
+  <textPath href="#tA" startOffset="5%">Heritage &amp; Intelligence Laboratory</textPath>
+</text>
+</svg></div>
+  </div>
+
+  <div class="hdr z1 au d2">
+    <h1>Apply for a <span>Role</span></h1>
+    <p>We&rsquo;re building a world-class team.<br/>Find the position that matches your passion and skills.</p>
+  </div>
+
+  <!-- Role preview cards -->
+  <div class="role-grid z1 au d3">
+    <div class="rc"><div class="rc-ic">&#129302;</div><div class="rc-t">AI Projects Director</div><div class="rc-d">LLMs, RAG, prompt engineering</div></div>
+    <div class="rc"><div class="rc-ic">&#127914;</div><div class="rc-t">Events Director</div><div class="rc-d">Festivals, carnivals, markets</div></div>
+    <div class="rc"><div class="rc-ic">&#128247;</div><div class="rc-t">Social Media Officer</div><div class="rc-d">@hi_lab_dvc content &amp; brand</div></div>
+    <div class="rc"><div class="rc-ic">&#128188;</div><div class="rc-t">Business Operations</div><div class="rc-d">Revenue, analytics, pricing</div></div>
+    <div class="rc"><div class="rc-ic">&#127982;</div><div class="rc-t">Culture Research</div><div class="rc-d">Heritage courses &amp; content</div></div>
+    <div class="rc"><div class="rc-ic">&#127963;&#65039;</div><div class="rc-t">Project Manager</div><div class="rc-d">Lead a Digital Revival project</div></div>
+  </div>
+
+  <div class="orn z1 au d3"><div class="orn-line"></div><div class="orn-dot"></div><div class="orn-line"></div></div>
+
+  <div id="formSection" class="z1 au d4">
+  <form id="applyForm" onsubmit="handleSubmit(event)">
+
+    <div class="row">
+      <div class="field"><label>Full Name <em>*</em></label>
+        <input type="text" id="fn" placeholder="e.g. Henry Tao" required/></div>
+      <div class="field"><label>Student ID</label>
+        <input type="text" id="fsid" placeholder="e.g. 12345678"/></div>
+    </div>
+
+    <div class="field"><label>Email <em>*</em></label>
+      <input type="email" id="fe" placeholder="yourname@email.com" required/></div>
+
+    <div class="row">
+      <div class="field"><label>Major / Program</label>
+        <input type="text" id="fmaj" placeholder="e.g. Business, CS, History"/></div>
+      <div class="field"><label>Year / Status <em>*</em></label>
+        <select id="fyr" required>
+          <option value="" disabled selected>Select...</option>
+          <option>First Year</option><option>Second Year</option>
+          <option>Transfer Student</option><option>Other</option>
+        </select></div>
+    </div>
+
+    <div class="field">
+      <label>Role Applying For <em>*</em></label>
+      <select id="fRole" onchange="onRoleChange()" required>
+        <option value="" disabled selected>Choose a position...</option>
+        <option value="ai_director">&#129302; AI Projects Director</option>
+        <option value="events">&#127914; Events Director</option>
+        <option value="social">&#128247; Social Media Officer</option>
+        <option value="biz">&#128188; Business Operations Officer</option>
+        <option value="culture">&#127982; Culture Research Officer</option>
+        <option value="pm">&#127963;&#65039; Project Manager (Rotating)</option>
+        <option value="creator">&#127912; Content Creator &amp; Photographer</option>
+        <option value="market">&#128717;&#65039; Market Booth Coordinator</option>
+        <option value="course_ai">&#127891; AI Course Instructor</option>
+        <option value="course_c">&#127891; Culture Course Instructor</option>
+      </select>
+      <div id="roleDesc"><h4 id="roleTitle"></h4><p id="roleBody"></p></div>
+    </div>
+
+    <div class="field"><label>Why do you want this role? <em>*</em></label>
+      <textarea id="fwhy" placeholder="What draws you to this specific position? How does it align with your goals?" required></textarea></div>
+
+    <div class="field"><label>Relevant Experience</label>
+      <textarea id="fexp" style="min-height:80px" placeholder="Previous roles, projects, skills, or coursework related to this position..."></textarea></div>
+
+    <div class="field"><label>Your First 30 Days Plan <em>*</em></label>
+      <textarea id="fplan" placeholder="If you got this role tomorrow, what would you do in the first 30 days?" required></textarea></div>
+
+    <div class="row">
+      <div class="field"><label>Weekly Availability (hours)</label>
+        <input type="number" id="fhrs" placeholder="e.g. 3" min="1" max="20"/></div>
+      <div class="field"><label>Can you make Tue 5–6 pm? <em>*</em></label>
+        <div class="avail-opts">
+          <label class="avail-opt" onclick="pickAvail(this)"><input type="radio" name="av" value="Yes"/>Yes</label>
+          <label class="avail-opt" onclick="pickAvail(this)"><input type="radio" name="av" value="Usually"/>Usually</label>
+          <label class="avail-opt" onclick="pickAvail(this)"><input type="radio" name="av" value="Sometimes"/>Sometimes</label>
+        </div></div>
+    </div>
+
+    <div class="field"><label>Portfolio / Work Samples (optional)</label>
+      <input type="text" id="fport" placeholder="GitHub, Behance, Instagram, Google Drive link, etc."/></div>
+
+    <p class="note">Clicking Submit opens your email client pre-filled to hilabdvc@gmail.com &mdash; just hit Send. We review all applications and reply within 5&ndash;7 days.</p>
+    <button type="submit" class="submit-btn">Submit Application &#8594;</button>
+  </form>
+  </div>
+
+  <div id="success">
+    <div class="si">&#127963;&#65039;</div>
+    <h2>Application Sent!</h2>
+    <p>Your email client opened with a pre-filled message to
+       <strong style="color:var(--gold)">hilabdvc@gmail.com</strong>.
+       Hit <strong style="color:var(--gold)">Send</strong> and you&rsquo;re done.
+       We&rsquo;ll review and reply within 5&ndash;7 days.</p>
+    <a href="./hi_lab_links.html" class="back-btn">&#8592; Back to H&amp;I Lab</a>
+  </div>
+</div><script>
+var ROLES={
+  "ai_director":{"t":"AI Projects Director","d":"Lead the AI course curriculum, drive technical direction for all AI \u00d7 Culture projects, and serve as the main bridge between AI tools and cultural content. Requires strong interest in LLMs, RAG, and prompt engineering."},
+  "events":{"t":"Events Director","d":"Plan and execute all Festive Labs, Cultural Carnivals, and themed events from ideation to day-of management. Creative, organized, and loves bringing people together."},
+  "social":{"t":"Social Media Officer","d":"Manage @hi_lab_dvc on Instagram and other platforms. Create content, run campaigns, and build our visual brand. Strong eye for aesthetics and storytelling."},
+  "biz":{"t":"Business Operations Officer","d":"Lead Creative Market pricing strategy, revenue analytics, and explore sustainable AI+Culture monetization models. Numbers-driven with entrepreneurial instincts."},
+  "culture":{"t":"Culture Research Officer","d":"Curate and teach our monthly Culture Courses. Deep knowledge of Chinese/East Asian heritage. Ensures all cultural content is accurate, respectful, and engaging."},
+  "pm":{"t":"Project Manager (Rotating)","d":"Lead a specific Digital Revival project (e.g. 'Converse with Li Bai', ancient text restoration). Coordinate between AI and Culture teams. Open to any active member."},
+  "creator":{"t":"Content Creator & Photographer","d":"Capture events, create visual content, edit short-form videos, and document our journey. Skills in photography, video editing, or graphic design."},
+  "market":{"t":"Market Booth Coordinator","d":"Organize logistics for H&I Creative Markets\u2014inventory, vendor relations, booth setup, and on-the-day operations. Detail-oriented and hands-on."},
+  "course_ai":{"t":"AI Course Instructor","d":"Design and teach a monthly AI hands-on session (LoRA fine-tuning, RAG, AIGC tools, Python analytics). Must be comfortable teaching technical content to mixed-level audiences."},
+  "course_c":{"t":"Culture Course Instructor","d":"Research and deliver a monthly themed culture lecture with interactive elements. Topic expertise in any traditional Chinese/East Asian cultural domain."}
+};
+function onRoleChange(){
+  var v=document.getElementById('fRole').value;
+  var box=document.getElementById('roleDesc');
+  if(v&&ROLES[v]){
+    document.getElementById('roleTitle').textContent=ROLES[v].t;
+    document.getElementById('roleBody').textContent=ROLES[v].d;
+    box.style.display='block';
+  } else {
+    box.style.display='none';
+  }
+}
+function pickAvail(el){
+  document.querySelectorAll('.avail-opt').forEach(function(o){o.classList.remove('sel');});
+  el.classList.add('sel');
+  el.querySelector('input').checked=true;
+}
+function handleSubmit(e){
+  e.preventDefault();
+  var name=document.getElementById('fn').value;
+  var email=document.getElementById('fe').value;
+  var sid=document.getElementById('fsid').value;
+  var major=document.getElementById('fmaj').value;
+  var year=document.getElementById('fyr').value;
+  var roleKey=document.getElementById('fRole').value;
+  var roleLabel=roleKey&&ROLES[roleKey]?ROLES[roleKey].t:roleKey;
+  var why=document.getElementById('fwhy').value;
+  var exp=document.getElementById('fexp').value;
+  var plan=document.getElementById('fplan').value;
+  var hrs=document.getElementById('fhrs').value;
+  var avail=[].slice.call(document.querySelectorAll('.avail-opt input:checked')).map(function(x){return x.value;}).join('');
+  var port=document.getElementById('fport').value;
+  var sub=encodeURIComponent('H&I Lab Role Application — '+roleLabel+' — '+name);
+  var b='H&I LAB — ROLE APPLICATION\n'
+    +'═══════════════════════════════════════\n\n'
+    +'Applicant:     '+name+'\n'
+    +'Email:         '+email+'\n'
+    +'Student ID:    '+(sid||'—')+'\n'
+    +'Major:         '+(major||'—')+'\n'
+    +'Year/Status:   '+year+'\n\n'
+    +'ROLE APPLIED:  '+roleLabel+'\n\n'
+    +'─── Why this role? ───\n'+why+'\n\n'
+    +'─── Relevant Experience ───\n'+(exp||'—')+'\n\n'
+    +'─── First 30 Days Plan ───\n'+plan+'\n\n'
+    +'─── Availability ───\n'
+    +'Hours/week: '+(hrs||'—')+'\n'
+    +'Tue 5-6pm:  '+(avail||'—')+'\n\n'
+    +'─── Portfolio / Links ───\n'+(port||'—')+'\n\n'
+    +'───────────────────────────────────────\n'
+    +'Submitted via H&I Lab role application';
+  window.location.href='mailto:hilabdvc@gmail.com?subject='+sub+'&body='+encodeURIComponent(b);
+  document.getElementById('formSection').style.display='none';
+  document.getElementById('success').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script></body></html>
